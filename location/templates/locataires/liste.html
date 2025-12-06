@@ -1,0 +1,44 @@
+{% extends "locataires/base.html" %}
+
+{% block content %}
+<div class="w-full bg-base-200 p-4">
+
+  <div class="mb-4">
+    <a href= "{% url 'ajouter_locataires' %}" class="btn btn-success w-full">Ajouter un locataire</a>
+  </div>
+
+  <!-- Conteneur principal -->
+  <div class="w-full flex flex-col space-y-3">
+
+    <!-- En-têtes -->
+    <div class="flex justify-between font-bold text-lg px-4">
+      <p class="w-1/3">Nom</p>
+      <p class="w-1/3">Somme</p>
+      <p class="w-1/3">Actions</p>
+    </div>
+
+    <!-- Lignes -->
+    {% for loc in locataire %}
+    <div class="flex justify-between items-center px-4">
+
+      <p class="w-1/3">{{ loc.nom }}</p>
+
+      <p class="w-1/3">
+        <span class="badge badge-dash badge-primary min-w-[140px] px-4 py-2 whitespace-nowrap text-center">
+          {{ loc.somme }} fcfa
+        </span>
+
+      </p>
+
+      <div class="w-1/3 flex space-x-2">
+        <a href="{% url 'modifier_locataires' loc.id %}" class="btn btn-sm btn-soft btn-info">Modifier</a>
+        <a href="{% url 'supprimer_locataires' loc.id %}" class="btn btn-sm btn-soft btn-error">Supprimer</a>
+      </div>
+
+    </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+{% endblock %}

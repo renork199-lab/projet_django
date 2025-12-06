@@ -1,0 +1,21 @@
+{% extends "locataires/base.html" %}
+
+{% block content %}
+<div class="w-full max-w-md mx-auto bg-white shadow-lg rounded-xl p-6 mt-6">
+  
+  <h2 class="text-2xl font-semibold text-center mb-4 text-primary">
+    Ajouter un locataire
+  </h2>
+
+  <form method="POST" class="space-y-4">
+    <span class="text-lg font-medium text-red-600">Êtes-vous sûr de vouloir supprimer ce locataire ?</span>
+    {% csrf_token %}
+
+    <button type="submit" class="btn btn-primary w-full">
+      Enregistrer
+    </button>
+    <a href="{% url 'liste_locataires' %}" class="btn btn-secondary w-full">Annuler</a>
+  </form>
+
+</div>
+{% endblock %}

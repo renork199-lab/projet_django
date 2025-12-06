@@ -1,0 +1,33 @@
+{% extends "locataires/base.html" %}
+
+{% block content %}
+<div class="w-full max-w-md mx-auto bg-white shadow-lg rounded-xl p-6 mt-6">
+  
+  <h2 class="text-2xl font-semibold text-center mb-4 text-primary">
+    Ajouter un locataire
+  </h2>
+
+  <form method="POST" class="space-y-4">
+    {% csrf_token %}
+
+    <div class="form-control">
+      <label class="label-text font-medium text-gray-700">
+        <span class="label-text font-medium text-gray-700">Nom du locataire</span>
+      </label>
+      {{ form.nom }}
+    </div>
+
+    <div class="form-control">
+      <label class="label">
+        <span class="label-text font-medium text-gray-700">Somme (FCFA)</span>
+      </label>
+      {{ form.somme }}
+    </div>
+
+    <button type="submit" class="btn btn-primary w-full">
+      Enregistrer
+    </button>
+  </form>
+
+</div>
+{% endblock %}
